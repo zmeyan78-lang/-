@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Текст під мікроскопом — 5 клас</title>
+<style>
+:root{--navy:#173d68;--blue:#2878bd;--ink:#203247;--muted:#64748b;--line:#dbe5ef;--bg:#f3f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui, sans-serif}
+header{background:linear-gradient(135deg,#173d68,#2878bd);color:white;padding:28px 16px 32px}.wrap{width:min(900px,calc(100% - 28px));margin:auto}
+.kicker{font-size:.76rem;letter-spacing:.12em;font-weight:800;color:#cde6ff}h1{font-size:clamp(2rem,7vw,3rem);line-height:1.08;margin:9px 0}header p{margin:8px 0;color:#e4f1ff}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.pill{border:1px solid #ffffff55;background:#ffffff18;border-radius:99px;padding:5px 11px;font-size:.82rem}
+main{padding:22px 0 42px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 5px 20px #173d6808}
+h2{font-size:1.25rem;color:var(--navy);margin:0 0 5px}.sub,.small{color:var(--muted);font-size:.92rem}.tag{display:inline-block;background:#eaf4ff;color:#1767a5;padding:4px 10px;border-radius:99px;font-size:.75rem;font-weight:800;margin-bottom:9px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.bar{height:10px;background:#e8eef5;border-radius:99px;overflow:hidden;margin-top:9px}.fill{height:100%;width:0;background:linear-gradient(90deg,#2b83c9,#28a879);transition:width .2s}
+.story{background:#fff8e8;border:1px solid #f0dfba;border-radius:13px;padding:15px;margin:13px 0}.story p{margin-bottom:0}
+textarea,input[type=text]{width:100%;border:1.5px solid #cbd8e5;border-radius:12px;padding:12px 14px;font:inherit}textarea{min-height:160px;resize:vertical;line-height:1.65}textarea:focus,input:focus{outline:3px solid #b9dcff;border-color:var(--blue)}
+button{font:inherit;font-weight:700;border:0;border-radius:11px;padding:11px 16px;cursor:pointer}.primary{background:var(--blue);color:white}.secondary{background:#eaf2fa;color:var(--navy)}button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.feedback{display:none;padding:11px 13px;border-radius:10px;margin-top:12px}.feedback.show{display:block}.good{background:#e9f8f0;color:#176344}.warn{background:#fff5df;color:#80520b}
+.q{padding:13px;background:#f7f9fc;border-radius:12px;margin:10px 0}.q p{margin:0 0 7px;font-weight:700}.option{display:flex;gap:9px;align-items:center;padding:6px}.option input,.check input{accent-color:var(--blue);width:18px;height:18px}
+.checks{display:grid;gap:9px}.check{display:flex;gap:10px;padding:10px 12px;background:#f7f9fc;border-radius:10px}.result{background:#eef7ff;border-radius:14px;padding:16px;margin-top:14px}.score{font-size:2.1rem;font-weight:850;color:var(--navy)}.hint{background:#f2f7fc;border-left:4px solid #80b7e6;padding:10px 12px;border-radius:8px;margin-top:12px}.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:0 16px 28px}@media(max-width:540px){.card{padding:16px}.actions button{flex:1}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="kicker">ІНФОРМАТИКА · 5 КЛАС</div><h1>Текст під<br>мікроскопом 🔎</h1><p>Отримай власний варіант, знайди помилки та наведи лад у тексті!</p><div class="pills"><span class="pill">📱 Смартфон і комп’ютер</span><span class="pill">⏱ 15–20 хв</span><span class="pill">⭐ До 12 балів</span></div></div></header>
+<main class="wrap">
+<section class="card"><div class="row"><strong>Твій прогрес</strong><strong id="progressLabel">0 із 3 завдань</strong></div><div class="bar"><div class="fill" id="progressFill"></div></div><p class="small" id="progressNote">Отримай індивідуальний варіант, щоб почати.</p><div class="actions"><button class="primary" id="newBtn">✨ Отримати своє завдання</button><span class="small" id="variantId"></span></div></section>
+<section class="card"><span class="tag">ЗАВДАННЯ 1 · 6 БАЛІВ</span><h2>Відредагуй свій текст</h2><p class="sub">У тексті є чотири орфографічні помилки. Знайди їх і перепиши весь текст правильно. Можеш скористатися перевіркою правопису браузера.</p><div class="story"><strong id="storyTitle">Твій індивідуальний текст</strong><p id="storyText">Натисни кнопку «Отримати своє завдання».</p></div><label for="editText"><strong>Виправлений текст:</strong></label><textarea id="editText" lang="uk" spellcheck="true" placeholder="Введи весь текст із виправленими помилками..." disabled></textarea><div class="actions"><button class="primary" id="checkEdit" disabled>Перевірити текст</button><button class="secondary" id="hintBtn" disabled>Підказка</button></div><div class="feedback" id="editFeedback" aria-live="polite"></div><div class="hint hidden" id="hintBox"></div></section>
+<section class="card"><span class="tag">ЗАВДАННЯ 2 · 4 БАЛИ</span><h2>Перевір себе</h2><p class="sub">Обери правильне написання слів зі свого тексту.</p><div id="quizArea" class="small">Спочатку отримай свій варіант.</div><div class="actions"><button class="primary" id="checkQuiz" disabled>Перевірити відповіді</button></div><div class="feedback" id="quizFeedback" aria-live="polite"></div></section>
+<section class="card"><span class="tag">ЗАВДАННЯ 3 · 2 БАЛИ</span><h2>Оціни свою роботу</h2><p class="sub">Познач твердження, які відповідають твоїм умінням.</p><div class="checks"><label class="check"><input type="checkbox" class="self"> Я вмію знаходити помилки в тексті.</label><label class="check"><input type="checkbox" class="self"> Я вмію користуватися перевіркою правопису.</label><label class="check"><input type="checkbox" class="self"> Я перевіряю автоматичні підказки.</label><label class="check"><input type="checkbox" class="self"> Я можу самостійно редагувати текст.</label></div><p class="small">4 позначки — 2 бали; 2–3 — 1 бал; 0–1 — 0 балів.</p><button class="primary" id="finishBtn" disabled>Підбити підсумки</button><div class="result hidden" id="result"><div class="small">Твій результат</div><div class="score"><span id="total">0</span> / 12 балів</div><p id="message"></p><div class="small" id="details"></div><div class="actions"><button class="secondary" id="copyBtn">Скопіювати результат</button><button class="secondary" id="answersBtn">Правильні відповіді</button><button class="primary" id="againBtn">Новий варіант</button></div><div class="hint hidden" id="answerKey"></div></div></section>
+<p class="small" style="text-align:center">Завдання генерується у браузері. Відповіді не надсилаються на сервер.</p></main><footer>Читай уважно, перевіряй підказки й довіряй власним знанням! ✨</footer>
+<script>
+const $=id=>document.getElementById(id);
+const variants=[
+["Ранок у школі","У понеділок наш клас прийшов до школи трохи раніше. Ми підготували зошити, відкрили підручники та привітали вчительку. На уроці інформатики учні працювали за комп'ютером, виконували цікаве завдання й записували нові знання. Потім учитель прочитав коротку розповідь про винаходи. Після дзвінка друзі ще довго ділилися враженнями."],
+["Прогулянка в парку","У вихідний день ми всією родиною пішли до парку. Доріжки були вкриті золотим листям, а на деревах співали птахи. Молодший брат узяв м'яч, і ми грали біля великої галявини. Потім сіли на лавку, пригостилися яблуками та зробили фотографії. Додому поверталися задоволені й трохи втомлені."],
+["У світі тварин","На вихідних я дивився передачу про тварин. Найбільше мене зацікавили слони та дельфіни, які живуть у різних куточках планети. Ведучий пояснив, як тварини пристосовуються до довкілля й знаходять їжу. Після перегляду я захотів прочитати енциклопедію та дізнатися більше про мешканців океану."],
+["Мій комп’ютерний проєкт","На уроці інформатики ми створювали невелику презентацію. Спочатку обрали тему, потім знайшли зображення та написали короткі пояснення. Учитель нагадав зберігати файл у потрібній папці й давати йому зрозумілу назву. Наприкінці кожен показав свою роботу класу. Я зрозумів, що охайне оформлення допомагає краще передати думку."],
+["Подорож потягом","Ми вирушили в подорож потягом рано-вранці. На вокзалі перевірили квитки та знайшли свій вагон. За вікном змінювалися поля, ліси й невеликі міста. Я читав книжку, слухав музику та фотографував краєвиди. Коли прибули до місця призначення, на нас уже чекали родичі."],
+["Космічні відкриття","Науковці досліджують космос і відкривають нові таємниці Всесвіту. Супутники допомагають передавати сигнали, прогнозувати погоду та спостерігати за Землею. Космічні телескопи фотографують далекі зорі й галактики. На уроці ми обговорили, чому дослідження космосу важливі для людей і які професії пов’язані з цією галуззю."],
+["Таємниці рослин","Рослини прикрашають нашу планету й забезпечують живі організми киснем. У шкільному кабінеті ми вирощували квасолю на вологій ваті. Щодня записували зміни, вимірювали паростки та порівнювали результати. Учитель пояснив, що для росту рослинам потрібні вода, світло й тепло. Дослід допоміг краще зрозуміти природу."],
+["Безпечна дорога","Перед переходом дороги потрібно зупинитися біля тротуару та уважно подивитися навколо. Переходити вулицю можна лише у визначеному місці, коли це безпечно. Не можна відволікатися на телефон або навушники. Дорослі нагадують дітям дотримуватися правил дорожнього руху. Уважність допомагає уникнути небезпечних ситуацій."],
+["Майстерня ідей","У шкільній майстерні учні створювали корисні речі з паперу та картону. Спочатку кожен намалював ескіз майбутнього виробу. Потім діти обережно вирізали деталі, склеювали їх і прикрашали кольоровими смужками. У результаті з’явилися органайзери для олівців, закладки та маленькі коробочки. Усі пишалися власною роботою."],
+["День народження","До дня народження друга ми готували сюрприз. Прикрасили кімнату кульками, зробили листівку та спекли пиріг. Кожен написав побажання на кольоровому папері. Коли іменинник зайшов до кімнати, усі голосно привітали його. Свято було веселим, а найкращим подарунком стала зустріч із друзями."],
+["Спостереження за погодою","Протягом тижня ми спостерігали за погодою. Щоранку записували температуру, напрямок вітру та наявність опадів. Дані заносили до таблиці, а наприкінці порівняли показники. Виявилося, що погода може змінюватися навіть протягом одного дня. Такі спостереження допомагають краще розуміти природні явища."],
+["Улюблений вид спорту","Мій друг займається плаванням і тричі на тиждень відвідує басейн. Тренер навчає дітей правильно дихати, тримати рівновагу та долати дистанцію. Після тренування друзі роблять розминку й обговорюють свої успіхи. Спорт допомагає бути витривалим, дисциплінованим і впевненим у власних силах."],
+["Книжкові пригоди","У бібліотеці я знайшов книжку про мандрівників. Герої долали гори, перепливали річки та відкривали незнайомі місця. Кожен розділ закінчувався несподіваною подією, тому хотілося читати далі. Я занотовував цікаві факти й нові слова. Книжка нагадала мені, що читання може бути справжньою пригодою."],
+["Екологічна акція","Учні нашої школи долучилися до екологічної акції. Ми прибрали подвір’я, посадили кілька кущів і розвісили нагадування про сортування сміття. Волонтери пояснили, чому важливо повторно використовувати папір, пластик і скло. Після роботи територія стала охайнішою. Діти вирішили продовжувати корисні справи й надалі."],
+["Музика навколо нас","Музика супроводжує людей у різних ситуаціях. Вона може підняти настрій, допомогти зосередитися або нагадати про важливу подію. На уроці діти слухали уривки різних творів і визначали, які інструменти звучать. Потім кожен поділився враженнями та назвав мелодію, яку хотів би навчитися виконувати."],
+["Музей техніки","У нашому місті відкрили невеликий музей техніки. Там можна побачити старі телефони, фотоапарати, радіоприймачі та перші комп’ютери. Екскурсовод показав, як змінювалися пристрої з часом. Деякі речі здивували дітей своїми розмірами, а інші — незвичним виглядом. Після екскурсії ми обговорили технології майбутнього."],
+["Секрети кулінарії","У неділю ми разом готували овочевий салат. Спочатку помили овочі, потім нарізали їх і поклали до великої миски. Мама пояснила, чому важливо мити руки та користуватися чистим посудом. Я прикрасив страву зеленню й накрив на стіл. Обід вийшов смачним, а спільна робота подарувала гарний настрій."],
+["Велосипедна прогулянка","У сонячний день ми вирушили на велосипедну прогулянку. Перед стартом перевірили гальма, колеса та шоломи. Їхали знайомою доріжкою вздовж річки, зупинялися біля містка й милувалися краєвидами. На відпочинку попили води та зробили кілька світлин. Дорога додому здалася коротшою, бо всі були в чудовому настрої."],
+["Перший сніг","Коли випав перший сніг, подвір’я стало схожим на казку. Дерева вкрилися білою ковдрою, а на доріжках з’явилися сліди. Діти зліпили сніговика й прикрасили його шарфом. Потім усі повернулися додому зігрітися чаєм. За вікном повільно кружляли сніжинки, і здавалося, що зима тільки починається."],
+["Шкільний сад","За школою є невеликий сад. Навесні учні прибирають сухі гілки, розпушують землю та висаджують квіти. Улітку поливають молоді саджанці, а восени збирають яблука й груші. Учитель розповідає, як доглядати за плодовими рослинами. Сад навчає дітей терпіння, відповідальності та любові до природи."],
+["Дослід із водою","На уроці ми досліджували властивості води. Налили її у прозорі склянки, додали лід і спостерігали за змінами. Потім обговорили, чому вода потрібна всім живим організмам і як її можна заощаджувати. Учитель запропонував удома перевірити, скільки води витрачається під час чищення зубів. Ми записали результати досліду."],
+["Мандрівка до замку","Під час канікул ми відвідали старовинний замок. Високі мури, вузькі сходи та таємничі зали нагадували про давні часи. Гід розповів легенди про лицарів і мешканців фортеці. Ми уважно слухали, розглядали старовинні предмети та фотографували краєвиди з вежі. Екскурсія допомогла відчути зв’язок із минулим."],
+["Кіт у домі","Наш кіт Мурчик полюбляє спати на теплому підвіконні. Уранці він зустрічає мене тихим муркотінням і просить сніданок. Після їжі грається з паперовою кулькою та спостерігає за птахами у дворі. Ми регулярно прибираємо його миску, міняємо воду й розчісуємо шерсть. Домашні тварини потребують турботи щодня."],
+["Інтернет-пошук","Для навчального проєкту мені потрібно було знайти інформацію про вулкани. Я скористався пошуковою системою, переглянув кілька сайтів і порівняв відомості. Важливо перевіряти автора матеріалу, дату публікації та надійність джерела. Я занотував найцікавіші факти й додав посилання на сторінки, якими користувався."],
+["Свято врожаю","Восени в школі влаштували свято врожаю. Учні принесли яблука, гарбузи, виноград і вироби з овочів. У класі з’явилися яскраві композиції, а на столах — домашні смаколики. Діти розповідали, як вирощували рослини та доглядали за ними. Свято нагадало всім, скільки праці потрібно для щедрого врожаю."],
+["Дружна команда","Під час групової роботи важливо слухати одне одного й поважати різні думки. Ми розподілили обов’язки, склали план і домовилися про спільну мету. Коли виникли труднощі, разом шукали рішення. Кожен зробив свій внесок, тому завдання вдалося виконати вчасно. Командна робота вчить співпраці та відповідальності."],
+["Планета Земля","Земля — наш спільний дім. На ній є високі гори, широкі рівнини, глибокі океани та зелені ліси. Люди повинні берегти природні багатства, не забруднювати водойми й дбати про рослинний і тваринний світ. Навіть невеликі щоденні вчинки допомагають зберегти планету для майбутніх поколінь."],
+["Творчий блокнот","У вільний час я веду творчий блокнот. Записую туди цікаві думки, малюю персонажів і вклеюю фотографії. Іноді додаю короткі оповідання або списки ідей для майбутніх проєктів. Мені подобається переглядати старі сторінки й помічати, як змінюються мої захоплення. Такий блокнот зберігає історію кожного дня."],
+["Допомога птахам","Узимку ми вирішили зробити годівничку для птахів. Тато допоміг закріпити її на дереві біля вікна. Щодня я насипав туди зерно та спостерігав за синицями й горобцями. Птахи швидко звикли до нового місця й прилітали навіть у морозні ранки. Маленька добра справа може допомогти пернатим друзям."],
+["Ярмарок у школі","У школі готували осінній ярмарок. Діти прикрашали столи листям, складали кошики з яблуками та грушами. Хтось приніс домашнє печиво, а хтось підготував вироби з природних матеріалів. На святі лунала музика, усі усміхалися й охоче купували смаколики. Зібрані кошти вирішили передати на добру справу."]
+];
+const typos=[["комп'ютері","компютері"],["завдання","завданя"],["знання","знаня"],["розповідь","росказ"],["пам'ять","память"],["ім'я","імя"],["життя","житя"],["читання","читаня"],["малювання","малюваня"],["навчання","навчаня"],["під'їзд","підїзд"],["об'єкт","обєкт"],["бур'ян","бурян"],["п'ятниця","пятниця"],["попрощалися","попращалися"],["шістнадцять","шіснадцять"],["допомагає","допомогає"],["суддя","судя"],["друзі","друзя"],["будь ласка","будьласка"],["на жаль","нажаль"],["будь-який","будь який"],["український","україньский"],["директор","деректор"],["підручник","підручникк"],["відповідь","відповідьь"],["маленький","маленкий"],["цікавий","цікавийй"],["обережно","обережноо"],["завжди","завждиь"]];
+let current=null,used=[],editPts=0,quizPts=0,selfPts=0,editDone=false,quizDone=false,finished=false;
+const norm=s=>s.toLocaleLowerCase('uk').replace(/[’‘`ʼ]/g,"'").replace(/\s+/g,' ').trim().replace(/[.,!?;:]/g,'');
+const shuffle=a=>{let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+function createVariant(){
+ let idx;do{idx=Math.floor(Math.random()*variants.length)}while(used.includes(idx)&&used.length<variants.length);
+ if(used.length>=variants.length)used=[];used.push(idx);
+ let [title,base]=variants[idx],text=base,chosen=[];
+ // Add four controlled, different error words in a short continuation. The answer key is stored with this variant.
+ const injected=shuffle(typos).slice(0,4);
+ const inserts=[
+  ` У зошиті ми записали слово «${injected[0][0]}» і перевірили його написання.`,
+  ` Учитель попросив пояснити значення слова «${injected[1][0]}».`,
+  ` Потім кожен учень склав речення зі словом «${injected[2][0]}».`,
+  ` Наприкінці уроку ми ще раз повторили слово «${injected[3][0]}».`
+ ];
+ injected.forEach((p,i)=>{text+=inserts[i].replace(p[0],p[1]);chosen.push({right:p[0],wrong:p[1]})});
+ return {id:'V'+(idx+1).toString().padStart(2,'0')+'-'+Math.random().toString(36).slice(2,5).toUpperCase(),title,text,chosen};
+}
+function feedback(id,msg,type){let e=$(id);e.textContent=msg;e.className='feedback show '+type}
+function progress(){let n=[editDone,quizDone,finished].filter(Boolean).length;$('progressLabel').textContent=n+' із 3 завдань';$('progressFill').style.width=(n/3*100)+'%';$('progressNote').textContent=finished?'Усі етапи завершено! Переглянь підсумок.':'Виконуй завдання послідовно.'}
+function buildQuiz(){
+ $('quizArea').innerHTML='';
+ current.questions=current.chosen.map(c=>({wrong:c.wrong,right:c.right,options:shuffle([c.right,c.wrong,...shuffle(typos.filter(t=>t[0]!==c.right&&t[1]!==c.wrong)).slice(0,2).map(t=>t[0])])}));
+ current.questions.forEach((q,i)=>{let box=document.createElement('div');box.className='q';let p=document.createElement('p');p.textContent=`${i+1}. Обери правильне написання слова «${q.wrong}»: `;box.appendChild(p);q.options.forEach(opt=>{let l=document.createElement('label');l.className='option';let r=document.createElement('input');r.type='radio';r.name='q'+i;r.value=opt;let s=document.createElement('span');s.textContent=opt;l.append(r,s);box.appendChild(l)});$('quizArea').appendChild(box)});
+}
+$('newBtn').onclick=()=>{
+ current=createVariant();editPts=quizPts=selfPts=0;editDone=quizDone=finished=false;
+ $('variantId').textContent='Твій варіант: '+current.id;$('storyTitle').textContent=current.title+' · '+current.id;$('storyText').textContent=current.text;
+ $('editText').disabled=false;$('editText').value='';$('checkEdit').disabled=false;$('hintBtn').disabled=false;$('checkQuiz').disabled=false;$('finishBtn').disabled=false;
+ $('editFeedback').className='feedback';$('quizFeedback').className='feedback';$('hintBox').classList.add('hidden');$('result').classList.add('hidden');$('answerKey').classList.add('hidden');
+ document.querySelectorAll('.self').forEach(x=>x.checked=false);buildQuiz();progress();
+};
+$('hintBtn').onclick=()=>{if(!current)return;$('hintBox').textContent='Підказка: зверни увагу на чотири слова, які додані наприкінці тексту. Перевір апостроф, подвоєння та пропущені літери.';$('hintBox').classList.remove('hidden')};
+$('checkEdit').onclick=()=>{
+ if(!current)return;let t=norm($('editText').value);if(!t){feedback('editFeedback','Спочатку введи виправлений текст.','warn');return}
+ let n=0,miss=[];current.chosen.forEach(c=>{if(t.includes(norm(c.right))&&!t.includes(norm(c.wrong)))n++;else miss.push(c.wrong)});
+ editPts=n*1.5;editDone=n===4;feedback('editFeedback',n===4?'Чудово! Усі чотири помилки виправлено. 6 балів!':`Правильно виправлено ${n} із 4 помилок. Наразі ${editPts} із 6 балів. Перевір слова: ${miss.join(', ')}.`,editDone?'good':'warn');progress();
+};
+$('checkQuiz').onclick=()=>{
+ let n=0,empty=0;current.questions.forEach((q,i)=>{let a=document.querySelector(`input[name="q${i}"]:checked`);if(!a)empty++;else if(norm(a.value)===norm(q.right))n++});
+ if(empty){feedback('quizFeedback',`Дай відповідь на всі запитання. Залишилося: ${empty}.`,'warn');return}
+ quizPts=n;quizDone=true;feedback('quizFeedback',`Правильних відповідей: ${n} із 4. Ти отримуєш ${n} бал(и).`,n===4?'good':'warn');progress();
+};
+$('finishBtn').onclick=()=>{
+ let n=document.querySelectorAll('.self:checked').length;selfPts=n===4?2:n>=2?1:0;finished=true;let total=editPts+quizPts+selfPts;
+ $('total').textContent=Number.isInteger(total)?total:total.toFixed(1);$('message').textContent=total>=10?'Чудова робота! Ти уважно попрацював із текстом.':total>=6?'Гарний результат! Переглянь підказки та спробуй покращити відповіді.':'Дякую за роботу! Практика допоможе стати уважнішим редактором.';
+ $('details').textContent=`Редагування: ${editPts}/6 · Тест: ${quizPts}/4 · Самооцінювання: ${selfPts}/2 · Варіант: ${current.id}`;$('result').classList.remove('hidden');progress();
+};
+$('answersBtn').onclick=()=>{$('answerKey').innerHTML='<strong>Правильні виправлення:</strong><br>'+current.chosen.map(c=>`${c.wrong} → <b>${c.right}</b>`).join('<br>');$('answerKey').classList.toggle('hidden')};
+$('copyBtn').onclick=async()=>{let s=`Практична робота «Текст під мікроскопом»\nВаріант ${current.id}\nРезультат: ${editPts+quizPts+selfPts}/12\nРедагування: ${editPts}/6\nТест: ${quizPts}/4\nСамооцінювання: ${selfPts}/2`;try{await navigator.clipboard.writeText(s);$('copyBtn').textContent='Скопійовано!'}catch(e){let t=document.createElement('textarea');t.value=s;document.body.append(t);t.select();document.execCommand('copy');t.remove();$('copyBtn').textContent='Скопійовано!'}};
+$('againBtn').onclick=$('newBtn').onclick;
+</script></body></html>
